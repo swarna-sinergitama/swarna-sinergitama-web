@@ -1,150 +1,72 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clients & Services | Swarna</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clients &amp; Services | Swarna</title>
+  <meta name="description" content="Where Swarna has supplied and set up laboratories across Indonesia, 2012 to 2024.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script defer src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+</head>
+<body data-root="../">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo/logo_no_bg.png" alt=""><span><b>SWARNA</b><i>CORP.</i></span></a>
+  <button class="btn burger" type="button" aria-expanded="false">Menu</button>
+  <nav class="menu"><a href="../index.html">Home</a><a href="../catalog/index.html">Catalog</a><a href="../articles/index.html">Articles</a><a href="../map/index.html" aria-current=page>Clients &amp; Services</a><a class="btn btn-red" href="../contact/index.html">Contact us</a></nav>
+</div></header>
+<main>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <link rel="stylesheet" href="../assets/css/tokens.css" />
-    <link rel="stylesheet" href="../assets/css/base.css" />
-    <link rel="stylesheet" href="../assets/css/components.css" />
-
-    <!-- Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <link rel="stylesheet" href="../assets/css/map.css" />
-  </head>
-
-  <body>
-    <header>
-      <div class="container">
-        <nav>
-          <a class="logo" href="../index.html" aria-label="Swarna Home">
-            <img class="logo-mark" src="../assets/img/logo/logo_no_bg.png" alt="Swarna logo" />
-            <span class="brand-olive">SWARNA</span><span class="brand-red">CORP.</span>
-          </a>
-
-          <div class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="index.html">Clients &amp; Services</a>
-            <a href="../catalog/index.html">Catalog</a>
-          </div>
-
-          <a class="btn btn-primary" href="../contact/index.html">Contact Us</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="clients-hero">
-        <div class="container" style="text-align: center">
-          <h1 class="h2" style="font-size: 3rem; margin: 0">Projects That Travel Well</h1>
-          <p class="sub" style="margin-top: 8px">
-            Trusted by institutions across the archipelago. From universities and research centers to public
-            laboratories, we support procurement and lab development with a single goal:
-            <strong>instruments, clear documentation, and responsive service</strong>.
-          </p>
-        </div>
-      </section>
-
-      <section class="clients-wrap">
-        <div class="container">
-          <div class="clients-layout clients-layout--stack">
-
-              <div class="clients-logo-box" aria-label="Client logos">
-                <div class="clients-logo-track">
-                  <!-- 1x set logo (TANPA duplikasi) -->
-                  <span class="clients-logo-item" aria-label="Universitas Indonesia" title="Universitas Indonesia">
-                    <img src="../assets/img/clients/ui.png" alt="Universitas Indonesia" />
-                  </span>
-
-                  <span class="clients-logo-item" aria-label="Universitas Halu Oleo" title="Universitas Halu Oleo">
-                    <img src="../assets/img/clients/uho.png" alt="Universitas Halu Oleo" />
-                  </span>
-
-                  <span class="clients-logo-item" aria-label="Institut Teknologi Kalimantan" title="Institut Teknologi Kalimantan">
-                    <img src="../assets/img/clients/itk.png" alt="Institut Teknologi Kalimantan" />
-                  </span>
-
-                  <span class="clients-logo-item" aria-label="BPIB Jakarta" title="BPIB Jakarta">
-                    <img src="../assets/img/clients/bpib.png" alt="BPIB (BLBC)" />
-                  </span>
-
-                  <span class="clients-logo-item" aria-label="BPOM" title="BPOM">
-                    <img src="../assets/img/clients/bpom.png" alt="BPOM" />
-                  </span>
-
-                  <span class="clients-logo-item" aria-label="BBTKLPP" title="BBTKLPP">
-                    <img src="../assets/img/clients/bbtklpp.png" alt="BBTKLPP" />
-                  </span>
-
-                  <span class="clients-logo-item" aria-label="BRIN" title="BRIN">
-                    <img src="../assets/img/clients/p2o.png" alt="BRIN" />
-                  </span>
-
-                  <span class="clients-logo-item" aria-label="Kementerian Pertanian" title="Kementerian Pertanian">
-                    <img src="../assets/img/clients/brin.png" alt="Kementerian Pertanian" />
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- MAP -->
-            <div class="client-map">
-              <div class="client-map-inner" id="clientMap" aria-label="Client distribution map">
-                <div id="leafletMap" aria-hidden="true"></div>
-              </div>
-
-              <!-- OPTIONAL: preset buttons -->
-              <div class="map-presets">
-                <button class="btn" type="button" style="font-size: .8rem" data-preset="uho">From equipment procurement to lab planning—supporting clients across disciplines</button>
-              </div>
-            </div>
-
-            <!-- TABLE -->
-            <aside class="clients-table-panel">
-              <div class="clients-table-wrap">
-                <table class="clients-table" aria-label="Client list">
-                  <thead>
-                    <tr>
-                      <th style="width: 30%">Institution</th>
-                      <th style="width: 48%">Scope</th>
-                      <th style="width: 17%">City</th>
-                      <th style="width: 5%">Year</th>
-                    </tr>
-                  </thead>
-                  <tbody id="clientsTbody"></tbody>
-                </table>
-              </div>
-            </aside>
-
-          </div>
-
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <div class="copyright">© 2026 PT Swarna Sinergitama. All Rights Reserved.</div>
-      </div>
-    </footer>
-
-    <!-- Penting: pakai defer agar Leaflet siap dulu -->
-    <script defer src="../assets/js/clients-map.js"></script>
-  </body>
+<section class="pagehead"><div class="wrap">
+  <h1>Clients and services</h1>
+  <p class="lead">Universities, public laboratories and research centres across the archipelago have worked with us since 2012. Choose a service or a span of years to see where.</p>
+</div></section>
+<div class="wrap explorer">
+  <div class="controls">
+    <div class="ctl"><h2>Service</h2><div class="svc" id="svc"></div></div>
+    <div class="ctl"><h2>Years</h2><div class="range">
+      <label><span>From <output id="fromLabel"></output></span><input type="range" id="from"></label>
+      <label><span>To <output id="toLabel"></output></span><input type="range" id="to"></label>
+    </div></div>
+  </div>
+  <p id="summary" role="status"></p>
+  <div class="mapgrid">
+    <ol class="clist" id="clist" aria-label="Institutions"></ol>
+    <div class="mapbox">
+      <div id="map" role="region" aria-label="Map of client locations"></div>
+      <button class="btn reset" id="showAll" type="button">Show all</button>
+      <p id="mapNote" role="status" hidden></p>
+      <ul class="legend" id="legend" aria-label="Colour key"></ul>
+    </div>
+  </div>
+</div>
+<section class="section"><div class="wrap">
+  <h2>Every project, year by year</h2>
+  <p class="lead">Each dot is one project. Select a dot or a name to find it on the map.</p>
+  <div class="tl-scroll"><div class="tl" id="tl"></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Planning a laboratory project?</h2>
+  <div class="actions"><a class="btn btn-light" href="../contact/index.html">Book a consultation</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><h3>PT Swarna Sinergitama</h3><p>The best partner for medical &amp; laboratory supply and services.</p></div>
+    <div><h3>Head office</h3><p>Sovereign Plaza 12th Floor<br>Jl. TB Simatupang No. 36 Cilandak<br>South Jakarta, Indonesia 12430</p></div>
+    <div><h3>Contact</h3><p>Phone: +62 812 8852 9050<br>Email: swarna.sinergitama@gmail.com<br><a href="https://www.linkedin.com/company/swarna-sinergitama" target="_blank" rel="noopener noreferrer">LinkedIn: Swarna Sinergitama</a></p></div>
+  </div>
+  <small>© 2026 PT Swarna Sinergitama. All Rights Reserved.</small>
+</div></footer>
+<script src="../assets/js/site.js"></script>
+<script defer src="../assets/js/clients.js"></script>
+</body>
 </html>

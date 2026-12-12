@@ -1,150 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog | Swarna</title>
+  <meta name="description" content="Search laboratory, medical and testing equipment from Swarna.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catalog | Swarna </title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/catalog.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
+<body data-root="../">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo/logo_no_bg.png" alt=""><span><b>SWARNA</b><i>CORP.</i></span></a>
+  <button class="btn burger" type="button" aria-expanded="false">Menu</button>
+  <nav class="menu"><a href="../index.html">Home</a><a href="../catalog/index.html" aria-current=page>Catalog</a><a href="../articles/index.html">Articles</a><a href="../map/index.html">Clients &amp; Services</a><a class="btn btn-red" href="../contact/index.html">Contact us</a></nav>
+</div></header>
+<main>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="../index.html" aria-label="Swarna Home">
-        <img class="logo-mark" src="../assets/img/logo/logo_no_bg.png" alt="Swarna logo">
-        <span class="brand-olive">SWARNA</span><span class="brand-red">CORP.</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="../map/index.html">Clients &amp; Services</a>
-        <a href="index.html">Catalog</a>
-      </div>
-
-      <a class="btn btn-primary" href="../contact/index.html">Contact Us</a>
-    </nav>
-  </div>
-</header>
-
-<main class="section-padding" style="padding-top:140px;">
-  <div class="container">
-
-    <!-- Header catalog: title + partners -->
-    <div class="catalog-head">
-      <div class="catalog-title">
-        <h1 class="h2">Equipment Catalog</h1>
-        <p class="catalog-subtitle">
-          Upgrade your lab with dependable instruments chosen for performance and longevity.
-        </p>
-      </div>
-
-      <div class="catalog-partners">
-        <p class="muted" style="margin-bottom:10px;">Swarna is an authorized distributor for:</p>
-        <div id="partnersRow" class="partners-row"></div>
-      </div>
-    </div>
-
-    <div class="catalog-filters">
-      <input id="searchInput" type="search" placeholder="Search product..." />
-
-    <select id="filterBrand">
-      <option value="">All brands</option>
-    </select>
-
-    <select id="sortSelect">
-      <option value="relevance">Sort: Relevance</option>
-      <option value="title_asc">Sort: A → Z</option>
-      <option value="title_desc">Sort: Z → A</option>
-    </select>
-
-    <button id="clearFilters" type="button">Reset</button>
-  </div>
-
-    <!-- Product grid -->
-    <section id="catalogGrid" class="catalog-grid" aria-label="Product list" data-page-size="9">
-      <!-- Products rendered from ../assets/data/products.json -->
-    </section>
-
-    <!-- Pagination UI -->
-    <nav class="catalog-pagination" aria-label="Catalog pagination">
-      <button id="prevPageBtn" class="btn" type="button" aria-label="Previous page" disabled>
-        ← Previous
-      </button>
-
-      <div class="page-center">
-        <div id="pageNumbers" class="page-numbers" aria-label="Page numbers"></div>
-        <div id="pageInfo" class="muted" role="status" aria-live="polite" style="margin-top:8px;"></div>
-      </div>
-
-      <button id="nextPageBtn" class="btn" type="button" aria-label="Next page" disabled>
-        Next →
-      </button>
-    </nav>
-
-  </div>
-
-  <!-- Modal -->
-  <div id="productModal" class="modal" aria-hidden="true">
-    <div class="modal-content" role="dialog" aria-modal="true">
-      <span class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</span>
-
-      <div class="modal-body">
-        <div class="modal-media">
-          <button class="gallery-btn prev" id="galleryPrev" aria-label="Previous image">‹</button>
-
-          <img id="modalImg" class="modal-img" alt="Product image" />
-
-          <button class="gallery-btn next" id="galleryNext" aria-label="Next image">›</button>
-
-          <div id="modalThumbs" class="modal-thumbs"></div>
-      </div>
-
-        <div class="modal-details">
-          <div id="modalTags" style="margin-bottom:18px;"></div>
-
-          <h2 id="modalTitle" style="font-family:var(--font-heading);margin-bottom:8px;">—</h2>
-          <p id="modalMeta" class="muted" style="margin-bottom:16px;">—</p>
-
-          <p id="modalDesc" style="margin-bottom:16px;"></p>
-
-          <a id="inaprocBtn" class="btn btn-primary"
-             href="#"
-             target="_blank" rel="noreferrer"
-             style="width:100%;text-align:center;margin-bottom:16px;">
-            View on INAPROC
-          </a>
-
-          <h4 style="border-bottom:1px solid #ddd;padding-bottom:6px;margin-top:10px;">Technical Specifications</h4>
-          <table class="spec-table" aria-label="Technical specs table">
-            <tbody id="specTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="pagehead"><div class="wrap">
+  <h1>Equipment catalog</h1>
+  <p class="lead">Choose your field, then open any instrument for its specifications.</p>
+  <input class="search" id="q" type="search" placeholder="Try centrifuge, pH meter or Witeg" aria-label="Search products">
+</div></section>
+<div class="wrap shop">
+  <aside class="filters" aria-label="Filters">
+    <div class="topics" id="topics"></div>
+    <label>Brand<select id="brand"></select></label>
+    <label>Made in<select id="origin"></select></label>
+    <label>Order<select id="sort"><option value="">Featured</option><option value="az">Name, A to Z</option><option value="za">Name, Z to A</option></select></label>
+  </aside>
+  <section>
+    <div class="count"><strong id="count" role="status"></strong><button class="btn" id="reset" type="button" hidden>Clear filters</button></div>
+    <div class="grid" id="grid"></div>
+    <button class="btn more" id="more" type="button" hidden>Show more products</button>
+  </section>
+</div>
+<dialog id="drawer" aria-label="Product details"><div class="drawer"><button class="btn close" type="button">Close</button><div id="detail"></div></div></dialog>
 </main>
-
-<footer>
-  <div class="container">
-    <div class="copyright">© 2026 PT Swarna Sinergitama. All Rights Reserved.</div>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><h3>PT Swarna Sinergitama</h3><p>The best partner for medical &amp; laboratory supply and services.</p></div>
+    <div><h3>Head office</h3><p>Sovereign Plaza 12th Floor<br>Jl. TB Simatupang No. 36 Cilandak<br>South Jakarta, Indonesia 12430</p></div>
+    <div><h3>Contact</h3><p>Phone: +62 812 8852 9050<br>Email: swarna.sinergitama@gmail.com<br><a href="https://www.linkedin.com/company/swarna-sinergitama" target="_blank" rel="noopener noreferrer">LinkedIn: Swarna Sinergitama</a></p></div>
   </div>
-</footer>
-
-<script src="../assets/js/catalog.js"></script>
+  <small>© 2026 PT Swarna Sinergitama. All Rights Reserved.</small>
+</div></footer>
+<script src="../assets/js/site.js"></script>
 </body>
 </html>
