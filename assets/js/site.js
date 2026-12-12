@@ -6,8 +6,8 @@
   const clean = (p) => String(p || "").replace(/^(\.\.\/|\/)+/, "");
   const asset = (p) => (PV ? PV.img[clean(p)] || "" : ROOT + clean(p));
   const params = () => new URLSearchParams(PV ? location.hash.split("?")[1] || "" : location.search);
-  const link = (page, q = "") => PV ? `#${page || "home"}${q ? "?" + q : ""}` : `${ROOT}${page ? page + "/" : ""}index.html${q ? "?" + q : ""}`;
-  const postLink = (slug) => PV ? `#post?slug=${slug}` : `${ROOT}articles/post.html?slug=${slug}`;
+  const link = (page, q = "") => PV ? `#${page || "home"}${q ? "?" + q : ""}` : `${page ? ROOT + page + "/" : ROOT || "./"}${q ? "?" + q : ""}`;
+  const postLink = (slug) => PV ? `#post?slug=${slug}` : `${ROOT}articles/${slug}/`;
   const load = async (name) => {
     if (PV) return PV[name];
     const r = await fetch(`${ROOT}assets/data/${name}.json`, { cache: "no-cache" });
@@ -179,7 +179,8 @@
     const el = $("#post");
     if (!el) return;
     const show = async () => {
-      const slug = params().get("slug");
+      const fromPath = location.pathname.match(/\/articles\/([^/]+)\/?(?:index\.html)?$/);
+      const slug = params().get("slug") || (!PV && fromPath && fromPath[1] !== "post.html" ? fromPath[1] : "");
       try {
         const a = (await load("articles")).find((x) => x.slug === slug && !x.soon);
         if (!a) throw new Error("missing");
